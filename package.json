@@ -1,0 +1,18 @@
+{
+  "name": "chromasynth-innovart-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency algorithmic sound-to-geometry, Fourier epicycle, and cymatic art studio for InnovArt 2027.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "generative-art",
+    "chladni",
+    "fourier",
+    "harmonograph",
+    "offline-first"
+  ],
+  "license": "UNLICENSED"
+}

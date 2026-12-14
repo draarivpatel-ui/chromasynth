@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ChromaSynth is an offline-first cymatic, Fourier epicycle, and harmonograph art studio for InnovArt 2027.">
+  <meta name="theme-color" content="#080b16">
+  <title>ChromaSynth · InnovArt 2027</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to the art studio</a>
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">InnovArt 2027 · Art and Technology Hack Day</p>
+        <h1 id="page-title">ChromaSynth</h1>
+        <p class="hero-lede">
+          Turn musical ratios into cymatic plate figures, draw with exact Fourier epicycles,
+          and compose plotter-ready harmonographs — entirely offline.
+        </p>
+      </div>
+      <div class="hero-card" aria-label="Hackathon details">
+        <span class="deadline-label">Devpost deadline</span>
+        <strong>Jan 2, 2027</strong>
+        <span>All ages · Music/Art + Tech</span>
+      </div>
+    </header>
+
+    <main id="studio" class="studio-grid">
+      <section class="stage-card" aria-labelledby="stage-title">
+        <div class="stage-heading">
+          <div>
+            <p class="section-kicker">Live canvas</p>
+            <h2 id="stage-title">Algorithmic gallery</h2>
+          </div>
+          <div class="mode-tabs" role="group" aria-label="Artwork mode">
+            <button class="mode-tab is-active" type="button" aria-pressed="true" data-mode="chladni">Cymatic</button>
+            <button class="mode-tab" type="button" aria-pressed="false" data-mode="fourier">Fourier</button>
+            <button class="mode-tab" type="button" aria-pressed="false" data-mode="harmonograph">Harmonograph</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="artCanvas" role="img" aria-label="Generative artwork canvas"></canvas>
+          <div class="canvas-badge" id="canvasBadge" aria-live="polite">Chladni plate · 3:2</div>
+        </div>
+
+        <div class="transport-bar" aria-label="Playback and export controls">
+          <button class="control-button" type="button" id="playToggle" aria-pressed="true">
+            <span aria-hidden="true">❚❚</span> Pause motion
+          </button>
+          <button class="control-button" type="button" id="soundToggle" aria-pressed="false">
+            <span aria-hidden="true">♪</span> Play harmonic chord
+          </button>
+          <span class="transport-divider" aria-hidden="true"></span>
+          <button class="control-button accent" type="button" id="exportSvg">SVG</button>
+          <button class="control-button accent" type="button" id="exportPng">PNG</button>
+          <button class="control-button accent" type="button" id="exportJson">JSON</button>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-labelledby="controls-title">
+        <div class="panel-section panel-heading">
+          <div>
+            <p class="section-kicker">Studio console</p>
+            <h2 id="controls-title">Parameters</h2>
+          </div>
+          <p class="panel-note">Every control updates the mathematics and the vector export immediately.</p>
+        </div>
+
+        <section class="panel-section" aria-labelledby="palette-title">
+          <h3 id="palette-title">Palette</h3>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </section>
+
+        <section class="panel-section fourier-studio" id="fourierStudio" aria-labelledby="draw-title" hidden>
+          <div class="section-row">
+            <h3 id="draw-title">Draw-to-Fourier pad</h3>
+            <button class="text-button" type="button" id="clearDrawing">Clear</button>
+          </div>
+          <p class="panel-note" id="drawInstructions">Draw one continuous gesture. It is closed, resampled by arclength, and transformed exactly by the DFT.</p>
+          <canvas id="drawPad" width="480" height="480" aria-describedby="drawInstructions" aria-label="Freehand drawing pad"></canvas>
+          <div class="drawing-actions">
+            <button class="control-button" type="button" id="useBuiltin">Use built-in curve</button>
+            <span id="drawingStatus" aria-live="polite">No custom drawing yet</span>
+          </div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="parameters-title">
+          <div class="section-row">
+            <h3 id="parameters-title">Live parameters</h3>
+            <button class="text-button" type="button" id="resetButton">Reset</button>
+          </div>
+          <div class="controls-stack" id="controlsHost"></div>
+        </section>
+
+        <section class="panel-section" aria-labelledby="readouts-title">
+          <h3 id="readouts-title">Exact readouts</h3>
+          <dl class="metrics-grid" id="metricsGrid"></dl>
+        </section>
+      </aside>
+    </main>
+
+    <section class="math-notes" aria-labelledby="math-title">
+      <div class="section-heading">
+        <p class="section-kicker">Exact mathematics</p>
+        <h2 id="math-title">Three instruments, one geometry engine</h2>
+      </div>
+      <div class="note-grid">
+        <article>
+          <span class="note-number">01</span>
+          <h3>Chladni cymatics</h3>
+          <p>Nodal lines are extracted from <code>cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0</code>, the exact vibrating-plate eigenfunction, while harmonic mode ratios drive the optional pure-tone chord.</p>
+        </article>
+        <article>
+          <span class="note-number">02</span>
+          <h3>Fourier epicycles</h3>
+          <p>A normalized discrete Fourier transform decomposes built-in or freehand closed curves into rotating harmonic circles, with round-trip reconstruction and Parseval energy shown live.</p>
+        </article>
+        <article>
+          <span class="note-number">03</span>
+          <h3>Harmonographs</h3>
+          <p>Hypotrochoids, rational rose curves, and damped pendulum interference are sampled over mathematically closed or decaying intervals; GCD reduction predicts their symmetry before a line is drawn.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>ChromaSynth · zero CDN, zero dependency, offline-first vector art studio.</p>
+      <p>Made for InnovArt 2027.</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript-message">ChromaSynth needs JavaScript enabled because its exact geometry engine runs locally in your browser.</div>
+  </noscript>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
